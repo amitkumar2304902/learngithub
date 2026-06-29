@@ -5,7 +5,7 @@ A simple Spring Boot 3.3.0 application with a REST API endpoint that returns "He
 ## Requirements
 
 - **Java**: 17 or higher
-- **Maven**: 3.6.0 or higher
+- **Maven**: 3.6.0 or higher (or **Gradle**: 7.0+)
 - **Spring Boot**: 3.3.0
 
 ## Project Structure
@@ -27,6 +27,7 @@ hello-github/
 │               └── controller/
 │                   └── HelloControllerTest.java
 ├── pom.xml
+├── build.gradle
 └── README.md
 ```
 
@@ -55,15 +56,21 @@ Hello GitHub
 
 ### Prerequisites
 
-Ensure you have Maven installed:
+#### For Maven:
 ```bash
 mvn --version
+```
+
+#### For Gradle:
+```bash
+gradle --version
 ```
 
 ### Build the Application
 
 Navigate to the project directory and run:
 
+#### Using Maven:
 ```bash
 mvn clean install
 ```
@@ -76,20 +83,39 @@ This command will:
 
 The JAR file will be located at `target/hello-github-1.0.0.jar`
 
+#### Using Gradle:
+```bash
+gradle clean build
+```
+
+This command will:
+- Clean any previous builds
+- Compile the source code
+- Run unit tests
+- Package the application as a JAR file
+
+The JAR file will be located at `build/libs/hello-github-1.0.0.jar`
+
 ### Run the Application
 
 #### Option 1: Using Maven
-
 ```bash
 mvn spring-boot:run
 ```
 
-The application will start and listen on `http://localhost:8080`
+#### Option 2: Using Gradle
+```bash
+gradle bootRun
+```
 
-#### Option 2: Using the JAR file
-
+#### Option 3: Using the JAR file (built with Maven)
 ```bash
 java -jar target/hello-github-1.0.0.jar
+```
+
+#### Option 4: Using the JAR file (built with Gradle)
+```bash
+java -jar build/libs/hello-github-1.0.0.jar
 ```
 
 The application will start and listen on `http://localhost:8080`
@@ -122,10 +148,14 @@ To use a different port, modify the `server.port` property before running the ap
 
 ## Testing
 
-Run the test suite:
-
+#### Using Maven:
 ```bash
 mvn test
+```
+
+#### Using Gradle:
+```bash
+gradle test
 ```
 
 Tests verify that:
@@ -137,7 +167,7 @@ Tests verify that:
 
 - **Java**: 17
 - **Spring Boot**: 3.3.0
-- **Maven**: 3.6.0+
+- **Maven**: 3.6.0+ (or **Gradle**: 7.0+)
 - **Spring Web**: REST API support
 - **JUnit 5**: Testing framework
 - **Spring Boot Test**: Integration testing
